@@ -46,11 +46,12 @@ public class MainActivity extends Activity {
         toggle("ytm", "YouTube Music");
         toggle("sosyal", "Sosyal medya");
         toggle("harita", "Canlı harita");
+        toggle("idle", "Boşta da ada görünsün");
 
         title("Dikey konum", 18);
         slider("top", 0, 40, 4);
         title("Kapalı ada genişliği", 18);
-        slider("width", 160, 320, 220);
+        slider("width", 160, 260, 200);
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(list);

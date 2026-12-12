@@ -147,10 +147,14 @@ public class NotifyService extends NotificationListenerService {
         item.sub = body;
         item.color = colorOf(source);
         item.open = n.contentIntent;
+        if (n.getLargeIcon() != null) item.art = n.getLargeIcon().loadDrawable(this);
 
         if (isCall) {
-            item.tail = "Arama";
             addCallButtons(item, n);
+            item.tail = "Sürüyor";
+            for (Item.Button b : item.buttons) {
+                if ("answer".equals(b.icon)) item.tail = "Çalıyor";
+            }
             Hub.call = item;
             Hub.changed();
         } else if (isNav) {
@@ -174,8 +178,12 @@ public class NotifyService extends NotificationListenerService {
                 boolean end = low.contains("redd") || low.contains("decline") || low.contains("kapat")
                         || low.contains("sonland") || low.contains("hang") || low.contains("từ chối");
                 PendingIntent intent = a.actionIntent;
-                item.buttons.add(new Item.Button(label, end ? 0xFFFF6B63 : 0xFF4CD97B,
-                        () -> send(this, intent)));
+                boolean answer = low.contains("yanıtla") || low.contains("cevap")
+                        || low.contains("answer") || low.contains("trả lời")
+                        || low.contains("accept") || low.contains("kabul");
+                Item.Button button = new Item.Button(label, item.color, () -> send(this, intent));
+                button.icon = end ? "end" : answer ? "answer" : null;
+                item.buttons.add(button);
                 if (item.buttons.size() == 3) break;
             }
         }
